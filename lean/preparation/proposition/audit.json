@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound excludes the zeroth power 1. Divisibility by p is allowed, as with p=2 and d=6.",
+      "clause": "degree",
+      "conclusion": "For every admitted p and d, the same universal common-target infinitude assertion follows as the required conclusion.",
+      "definitions": "Fact p.Prime supplies the field instance on ZMod p.",
+      "dependencies": "The discussion before Conjecture 9.1 and Theorem 2.2 delimit the p-power case.",
+      "hypotheses": "The degree lower bound and exclusion of all p-powers are required.",
+      "nonvacuity": "For p=3, the degree d=2 is allowed because it is at least two and no power of three equals two.",
+      "quantifiers": "Every prime p and every integer degree d at least two outside the powers of p.",
+      "scope_and_credit": "Asgarli and Ghioca, §9 Conjecture 9.1, arXiv v2 p. 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident points and equal d-th powers are included.",
+      "clause": "family-and-points",
+      "conclusion": "The property applies to every marked triple.",
+      "definitions": "K is the algebraic closure of the prime field. The family on K is z ↦ z^d + λ.",
+      "dependencies": "Section 9 fixes the field and family. Theorem 2.4 supplies one-orbit infinitude.",
+      "hypotheses": "The only condition on the two starting points and the target is membership in the same algebraic closure.",
+      "nonvacuity": "At p=3 and d=2, the triple (0,1,2) has unequal d-th powers of its starting points.",
+      "quantifiers": "Both starting points and the target are universally quantified in K.",
+      "scope_and_credit": "The labeled conjecture includes equal d-th powers as well as the unequal case discussed before it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is excluded even if a starting point equals β. The times may coincide.",
+      "clause": "strict-common-target",
+      "conclusion": "A parameter is in the set precisely when both orbits hit β at the stated times.",
+      "definitions": "The two Function.iterate expressions compose the same map z ↦ z^d + λ.",
+      "dependencies": "Equation (9.0.1) and the positive compositional iteration convention in §1.1.",
+      "hypotheses": "Both times are positive. The equalities have the same prescribed right-hand side.",
+      "nonvacuity": "If the starting d-th powers agree, any positive hit for the first point is a hit for the second at the same time.",
+      "quantifiers": "The two positive natural numbers m and n are existentially quantified for each parameter.",
+      "scope_and_credit": "Asgarli and Ghioca formulate the common-target condition for the monomial family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The points lie in some finite subfield. The parameter ranges over the whole algebraic closure.",
+      "clause": "infinitude",
+      "conclusion": "Infinitely many distinct parameters satisfy the condition.",
+      "definitions": "Set.Infinite applies to the subset of the same algebraic closure defined by the hit condition.",
+      "dependencies": "Conjecture 9.1 and (9.0.1) give the conclusion and parameter set.",
+      "hypotheses": "The parameter belongs to the same algebraic closure as the points and uses the fixed admissible degree of the family.",
+      "nonvacuity": "Theorem 2.4 proves infinitude for equal d-th powers. Section 9.3 supplies finite computational evidence for unequal d-th powers.",
+      "quantifiers": "The set is required to be infinite separately for each admissible degree and triple.",
+      "scope_and_credit": "Asgarli and Ghioca posed the same conjecture in v1 in 2025 and retained it in v2 and the journal version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2cb01834e685613fd13e7656d2c162d5cddd0bd80b48a697271403abae780de",
+  "repository": "lean4human/L4H-20261208-085803-2417-AsgarliGhiocaConjecture91MonomialOrbitCollision",
+  "reviewer_operation": "site-review-u0GbfuV7o-rUijAPChW2bo970zV-RhWYfVvGimPRScQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The labeled conjecture and equation determine the field, family, degree, point and parameter quantifiers, positive times, common target and infinitude. Both language versions preserve these conditions. The frozen Lean target compiled independently and is equivalent to a separate direct transcription. V1 and the journal version agree on the conjecture. Theorem 2.4 gives the equal-d-th-power case, and the computations cover finite instances. Conjecture 9.2 and Questions 9.9 and 9.10 have distinct mathematical targets.",
+  "source_digest": "24a7b05730734ad75167ba78ebd66e0862dbf9fa1d96c289a269cfba7e00d20d",
+  "target_id": "proposition"
+}
