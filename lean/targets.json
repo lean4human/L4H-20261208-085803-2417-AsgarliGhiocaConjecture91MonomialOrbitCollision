@@ -24,6 +24,30 @@
           "value": "这个猜想研究三点同在某个有限子域中的轨道碰撞问题。即使两个起点的 d 次幂不同，它仍预言有无穷多个参数使两条轨道命中预先指定的同一目标。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree cutoff excludes d=1 and the explicit power condition excludes larger p-powers. Witness times may coincide. A starting point equal to the target must still return at a positive time.",
+        "correspondence": {
+          "conclusion": "Set.Infinite counts parameters admitting two positive compositional times with the prescribed shared target.",
+          "correspondence": "Natural degrees encode integers at least two. The two equalities to β express the chained equality in (9.0.1). The same parameter is supplied to both iterates.",
+          "definitions": "The field is AlgebraicClosure (ZMod p). The family is z ↦ z^d + λ and Function.iterate denotes composition.",
+          "hypotheses": "p is prime, d is at least two and excluded if it is any p-power, and all marked points are arbitrary in the closure.",
+          "reviewer": "site-review-u0GbfuV7o-rUijAPChW2bo970zV-RhWYfVvGimPRScQ",
+          "scope": "The full labeled Conjecture 9.1 for the monomial-plus-parameter family including coincident marked points and equal starting d-th powers.",
+          "source_statement": "Asgarli and Ghioca, arXiv:2508.06279v2, §9 Conjecture 9.1 and (9.0.1), p. 30, with §1.1, p. 1."
+        },
+        "dependencies": "§1.1 defines compositional iteration. §9 and (9.0.1) define the set. §9.1 gives a computational method and Theorem 2.4 is a partial written result. The fixed TrureTuring counterexample addresses Question 9.9.",
+        "domains": "Prime fields are ZMod p with Fact p.Prime. Points and parameters are in the same algebraic closure. Times are positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "6fba725f72b77b691e6a3a9901f12d30d2409dca433fd6d8a15fd81d49c113fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2cb01834e685613fd13e7656d2c162d5cddd0bd80b48a697271403abae780de"
+        },
+        "nonvacuity": "p=3, d=2 and marked points (0,1,2) meet the hypotheses with unequal starting d-th powers.",
+        "preparer": "site-publication-9a8c4f87f7a97d51985ac382e472e9be3b8e0766",
+        "reviewer": "site-review-u0GbfuV7o-rUijAPChW2bo970zV-RhWYfVvGimPRScQ",
+        "source_sha256": "24a7b05730734ad75167ba78ebd66e0862dbf9fa1d96c289a269cfba7e00d20d",
+        "target_digest": "25e9f8efdd778f1853f9883139ef91392c2241ca1da4e7ee52510e48dbfb206e"
+      },
       "source": {
         "authors": [
           "Shamil Asgarli",
@@ -35,7 +59,7 @@
         "revision": "9a8c4f87f7a97d51985ac382e472e9be3b8e0766",
         "sha256": "24a7b05730734ad75167ba78ebd66e0862dbf9fa1d96c289a269cfba7e00d20d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25e9f8efdd778f1853f9883139ef91392c2241ca1da4e7ee52510e48dbfb206e"
     }
   }
