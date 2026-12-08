@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be any prime, let $K=\\overline{\\mathbb{F}}_p$, and let $d$ satisfy the degree assumptions below.",
+      "id": "degree",
+      "lean_fragment": "(p : ℕ) [Fact p.Prime] (d : ℕ), 2 ≤ d →\n    (∀ k : ℕ, d ≠ p ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $\\lambda\\in K$, define $f_\\lambda(z)=z^d+\\lambda$ on $K$. For every $\\alpha_1,\\alpha_2,\\beta\\in K$, prove that the following set is infinite.",
+      "id": "family-and-points",
+      "lean_fragment": "∀ α₁ α₂ β : AlgebraicClosure (ZMod p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(\\alpha_1,\\alpha_2;\\beta)=\\{\\lambda\\in K\\mid \\exists m,n\\in\\mathbb{Z}_{>0},\\ f_\\lambda^{\\circ m}(\\alpha_1)=f_\\lambda^{\\circ n}(\\alpha_2)=\\beta\\}.",
+      "id": "strict-common-target",
+      "lean_fragment": "∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n          ((fun z => z ^ d + parameter)^[m]) α₁ = β ∧\n          ((fun z => z ^ d + parameter)^[n]) α₂ = β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that the following set is infinite.",
+      "id": "infinitude",
+      "lean_fragment": "Set.Infinite {parameter : AlgebraicClosure (ZMod p) |",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a8c4f87f7a97d51985ac382e472e9be3b8e0766",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks for infinitude over the algebraic closure for every prime, admissible degree and marked triple.",
+      "credit": "Shamil Asgarli and Dragos Ghioca posed Conjecture 9.1 in arXiv:2508.06279v1 (2025). It appears again in v2 and in Mathematische Zeitschrift 313(2), article 29 (2026). Their Theorem 2.4 yields the equal-d-th-power case.",
+      "motivation": "The authors study common-target collisions when the marked points lie in a finite subfield. They find parameters computationally through common irreducible factors of the hit polynomials.",
+      "statement": "Let $p$ be any prime, let $K=\\overline{\\mathbb{F}}_p$, and let $d$ satisfy the degree assumptions below. For each $\\lambda\\in K$, define $f_\\lambda(z)=z^d+\\lambda$ on $K$. For every $\\alpha_1,\\alpha_2,\\beta\\in K$, prove that the following set is infinite.\n\n$$\nC(\\alpha_1,\\alpha_2;\\beta)=\\{\\lambda\\in K\\mid \\exists m,n\\in\\mathbb{Z}_{>0},\\ f_\\lambda^{\\circ m}(\\alpha_1)=f_\\lambda^{\\circ n}(\\alpha_2)=\\beta\\}.\n$$",
+      "title": "Asgarli–Ghioca Conjecture 9.1 on orbit collisions in positive characteristic"
+    },
+    "zh": {
+      "contribution": "猜想要求对每个素数、允许的次数和标记三元组，素域代数闭包中的共同参数集均为无限集。",
+      "credit": "Shamil Asgarli 与 Dragos Ghioca 于 2025 年在 arXiv:2508.06279v1 提出猜想 9.1，v2 和 2026 年期刊版保留了该猜想。两位作者的定理 2.4 给出两个起点 d 次幂相等时的结论。",
+      "motivation": "作者研究标记点同在一个有限子域时的共同目标问题，并通过命中多项式的公共不可约因子计算参数。",
+      "statement": "任取素数 $p$，令 $K=\\overline{\\mathbb{F}}_p$，并取满足下述次数条件的整数 $d$。对每个 $\\lambda\\in K$，定义 $f_\\lambda(z)=z^d+\\lambda$，其定义域和值域均为 $K$。证明对任意 $\\alpha_1,\\alpha_2,\\beta\\in K$，下列集合都是无限集。\n\n$$\nC(\\alpha_1,\\alpha_2;\\beta)=\\{\\lambda\\in K\\mid \\exists m,n\\in\\mathbb{Z}_{>0},\\ f_\\lambda^{\\circ m}(\\alpha_1)=f_\\lambda^{\\circ n}(\\alpha_2)=\\beta\\}.\n$$",
+      "title": "Asgarli–Ghioca 正特征轨道碰撞猜想 9.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-085803-2417-AsgarliGhiocaConjecture91MonomialOrbitCollision",
+  "review_scope": {
+    "boundary_cases": "The degree cutoff excludes d=1 and the explicit power condition excludes larger p-powers. Witness times may coincide. A starting point equal to the target must still return at a positive time.",
+    "correspondence": {
+      "conclusion": "Set.Infinite counts parameters admitting two positive compositional times with the prescribed shared target.",
+      "correspondence": "Natural degrees encode integers at least two. The two equalities to β express the chained equality in (9.0.1). The same parameter is supplied to both iterates.",
+      "definitions": "The field is AlgebraicClosure (ZMod p). The family is z ↦ z^d + λ and Function.iterate denotes composition.",
+      "hypotheses": "p is prime, d is at least two and excluded if it is any p-power, and all marked points are arbitrary in the closure.",
+      "reviewer": "site-review-u0GbfuV7o-rUijAPChW2bo970zV-RhWYfVvGimPRScQ",
+      "scope": "The full labeled Conjecture 9.1 for the monomial-plus-parameter family including coincident marked points and equal starting d-th powers.",
+      "source_statement": "Asgarli and Ghioca, arXiv:2508.06279v2, §9 Conjecture 9.1 and (9.0.1), p. 30, with §1.1, p. 1."
+    },
+    "dependencies": "§1.1 defines compositional iteration. §9 and (9.0.1) define the set. §9.1 gives a computational method and Theorem 2.4 is a partial written result. The fixed TrureTuring counterexample addresses Question 9.9.",
+    "domains": "Prime fields are ZMod p with Fact p.Prime. Points and parameters are in the same algebraic closure. Times are positive natural numbers.",
+    "nonvacuity": "p=3, d=2 and marked points (0,1,2) meet the hypotheses with unequal starting d-th powers.",
+    "preparer": "site-publication-9a8c4f87f7a97d51985ac382e472e9be3b8e0766",
+    "reviewer": "site-review-u0GbfuV7o-rUijAPChW2bo970zV-RhWYfVvGimPRScQ",
+    "source_sha256": "24a7b05730734ad75167ba78ebd66e0862dbf9fa1d96c289a269cfba7e00d20d",
+    "target_digest": "25e9f8efdd778f1853f9883139ef91392c2241ca1da4e7ee52510e48dbfb206e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shamil Asgarli",
+      "Dragos Ghioca"
+    ],
+    "locator": "arXiv:2508.06279v2, §9, Conjecture 9.1 and equation (9.0.1), p. 30. §1.1, p. 1, for positive compositional iterates.",
+    "path": "README.md",
+    "prior_credit": "Asgarli and Ghioca posed Conjecture 9.1 in arXiv v1 (2025), retained it in v2 (2026) and the journal version, and give a finite-field algorithm and computational evidence in §§9.1 and 9.3. Their Theorem 2.4 supplies infinitude when the d-th powers of the starting points agree.",
+    "revision": "9a8c4f87f7a97d51985ac382e472e9be3b8e0766",
+    "sha256": "24a7b05730734ad75167ba78ebd66e0862dbf9fa1d96c289a269cfba7e00d20d"
+  },
+  "source_digest": "24a7b05730734ad75167ba78ebd66e0862dbf9fa1d96c289a269cfba7e00d20d",
+  "sources": {
+    "README.md": {
+      "sha256": "24a7b05730734ad75167ba78ebd66e0862dbf9fa1d96c289a269cfba7e00d20d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Field.ZMod\nimport Mathlib.Data.Set.Finite.Basic\nimport Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure\nimport Mathlib.Logic.Function.Iterate\n\nopen scoped Function\n\n/-- Asgarli–Ghioca Conjecture 9.1, arXiv:2508.06279v2, equation (9.0.1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), 2 ≤ d →\n    (∀ k : ℕ, d ≠ p ^ k) →\n    ∀ α₁ α₂ β : AlgebraicClosure (ZMod p),\n      Set.Infinite {parameter : AlgebraicClosure (ZMod p) |\n        ∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n          ((fun z => z ^ d + parameter)^[m]) α₁ = β ∧\n          ((fun z => z ^ d + parameter)^[n]) α₂ = β}\n",
+    "state": "preparing",
+    "target_digest": "25e9f8efdd778f1853f9883139ef91392c2241ca1da4e7ee52510e48dbfb206e"
+  },
+  "target_id": "proposition"
+}
